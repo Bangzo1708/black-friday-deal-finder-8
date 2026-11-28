@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Verdict — Black Friday 2026</title>
+<meta name="description" content="31 real Black Friday and Cyber Monday deals, each checked 28 Nov 2026 and given an honest verdict: true deal, solid deal, or routine sale.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">BLACK FRIDAY 2026 · THROUGH CYBER MONDAY 30 NOV</p>
+    <h1>Deal Verdict</h1>
+    <p class="tagline">Every deal on this board was checked by hand — and given a verdict. A steep cut or an all-time low earns <strong>TRUE DEAL</strong>. A real cut earns <strong>SOLID DEAL</strong>. A small cut stays a <strong>ROUTINE SALE</strong>, however popular the product.</p>
+    <p id="stats" class="stats" aria-live="polite"></p>
+  </div>
+</header>
+
+<section class="controls" aria-label="Find a deal">
+  <div class="controls-inner">
+    <label class="field grow">
+      <span>Search</span>
+      <input id="search" type="search" placeholder="Try “airpods”, “OLED”, “lego”…">
+    </label>
+    <label class="field">
+      <span>Category</span>
+      <select id="category"></select>
+    </label>
+    <label class="field">
+      <span>Store</span>
+      <select id="store"></select>
+    </label>
+    <label class="field">
+      <span>At least</span>
+      <select id="min-discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off</option>
+        <option value="30">30% off</option>
+        <option value="40">40% off</option>
+        <option value="50">50% off</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Sort by</span>
+      <select id="sort">
+        <option value="deal">Best deal first</option>
+        <option value="price">Lowest price</option>
+        <option value="saving">Most dollars saved</option>
+      </select>
+    </label>
+    <label class="check">
+      <input id="true-only" type="checkbox">
+      <span>True deals only</span>
+    </label>
+  </div>
+  <p id="count" class="count" aria-live="polite"></p>
+</section>
+
+<main id="app" class="board"></main>
+
+<footer>
+  <p id="checked-line"></p>
+  <p class="method"><strong>How a verdict is earned:</strong> 40% off or a confirmed all-time low → TRUE DEAL; 20–39% off → SOLID DEAL; under 20% → ROUTINE SALE. The discount on every card is computed from the two prices shown, so the maths always adds up. Store links go to the store's own search for the product. Deal Verdict is an independent board: it is not the stores, and it takes no payment from them.</p>
+  <p class="method">Sources for these prices: 9to5Mac, The Verge, The Shortcut, TradingView/Benzinga, TechSpot, AppleInsider, The Gadgeteer, Tech Featured, ShopHighSpeed, Hunt4Freebies, TopSave and the Houston News Network Black Friday roundup — each deal names its source on its card.</p>
+</footer>
+</body>
+</html>

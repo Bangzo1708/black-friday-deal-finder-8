@@ -1,0 +1,377 @@
+/* Deal Verdict — Black Friday 2026.
+   A paper-and-ink board: warm cream page, near-black ink, one red for
+   prices and three verdict colours. No web font, no image, no framework:
+   the whole first load is this sheet plus three small scripts. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf5ec;
+  color: #1c1a17;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.45;
+}
+
+a { color: #0b5cad; }
+
+/* ---- Masthead ---- */
+
+.masthead {
+  background: #1c1a17;
+  color: #faf5ec;
+  border-bottom: 6px solid #c8102e;
+}
+
+.masthead-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px 24px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font-family: Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+  color: #f2b705;
+}
+
+.masthead h1 {
+  margin: 0 0 8px;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  max-width: 760px;
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #e8e0d2;
+}
+
+.tagline strong { color: #fff; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid #4a463f;
+  font-family: Verdana, sans-serif;
+  font-size: 14px;
+}
+
+.stats strong {
+  color: #f2b705;
+  font-size: 17px;
+}
+
+/* ---- Controls ---- */
+
+.controls {
+  background: #fff;
+  border-bottom: 1px solid #ddd3c0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.controls-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b6257;
+}
+
+.field.grow { flex: 1 1 220px; }
+
+.field input,
+.field select {
+  font-family: Verdana, sans-serif;
+  font-size: 14px;
+  padding: 8px 10px;
+  border: 1px solid #b9ad97;
+  border-radius: 4px;
+  background: #fff;
+  color: #1c1a17;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 9px;
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.count {
+  max-width: 1180px;
+  margin: 4px auto 0;
+  padding: 0 20px 10px;
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  color: #6b6257;
+}
+
+/* ---- Board and cards ---- */
+
+.board {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #ddd3c0;
+  border-top: 5px solid #8a8272;
+  border-radius: 6px;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card.verdict-true { border-top-color: #0b7a3e; }
+.card.verdict-solid { border-top-color: #d98a00; }
+.card.verdict-routine { border-top-color: #8a8272; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card-top .store { color: #c8102e; }
+.card-top .cat { color: #6b6257; }
+
+.card-title {
+  margin: 8px 0 10px;
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.card-title a { color: inherit; text-decoration: none; }
+.card-title a:hover { text-decoration: underline; }
+
+.prices {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: bold;
+  color: #c8102e;
+}
+
+.prices.big .price { font-size: 44px; }
+
+.was { font-size: 16px; color: #6b6257; }
+
+.pct {
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  background: #c8102e;
+  color: #fff;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+.save {
+  margin: 2px 0 10px;
+  font-family: Verdana, sans-serif;
+  font-size: 13px;
+  color: #0b7a3e;
+  font-weight: bold;
+}
+
+.save.big { font-size: 15px; }
+
+.verdict { margin: 0 0 8px; font-size: 14px; }
+
+.badge {
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  border-radius: 3px;
+  padding: 3px 7px;
+  color: #fff;
+  background: #8a8272;
+}
+
+.verdict-true .badge { background: #0b7a3e; }
+.verdict-solid .badge { background: #b37400; }
+
+.why {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-style: italic;
+  color: #3d3831;
+}
+
+.also {
+  margin: 0 0 8px;
+  font-family: Verdana, sans-serif;
+  font-size: 12px;
+  color: #6b6257;
+}
+
+.meta {
+  margin: auto 0 12px;
+  padding-top: 8px;
+  font-family: Verdana, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b6257;
+}
+
+.cta {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: Verdana, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  background: #1c1a17;
+  color: #fff;
+  border-radius: 4px;
+  padding: 9px 14px;
+}
+
+.cta:hover { background: #c8102e; }
+.cta.big { font-size: 16px; padding: 12px 18px; }
+
+.empty {
+  background: #fff;
+  border: 1px solid #ddd3c0;
+  border-radius: 6px;
+  padding: 28px;
+  font-size: 17px;
+}
+
+/* ---- Deal page ---- */
+
+.detail { padding: 4px 0; }
+
+.back { font-family: Verdana, sans-serif; font-size: 14px; }
+
+.detail-head {
+  background: #fff;
+  border: 1px solid #ddd3c0;
+  border-top: 6px solid #8a8272;
+  border-radius: 6px;
+  padding: 20px 22px;
+}
+
+.detail-head.verdict-true { border-top-color: #0b7a3e; }
+.detail-head.verdict-solid { border-top-color: #d98a00; }
+
+.detail-kicker {
+  margin: 0 0 6px;
+  font-family: Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #c8102e;
+}
+
+.detail h2 { margin: 0 0 12px; font-size: 30px; line-height: 1.2; }
+
+.why-box,
+.compare,
+.more { margin-top: 20px; }
+
+.why-box {
+  background: #fff;
+  border: 1px solid #ddd3c0;
+  border-radius: 6px;
+  padding: 18px 22px;
+}
+
+.why-box h2,
+.compare h2,
+.more h2 { font-size: 21px; margin: 0 0 10px; }
+
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-family: Verdana, sans-serif;
+  font-size: 14px;
+}
+
+.compare th,
+.compare td {
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid #ddd3c0;
+}
+
+.compare th { background: #f1ead9; }
+.compare tr.here td { font-weight: bold; background: #fdf6e3; }
+
+/* ---- Footer ---- */
+
+footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 20px 32px;
+  font-size: 14px;
+  color: #3d3831;
+}
+
+footer .method { font-size: 13px; color: #6b6257; }
+
+/* ---- Phone ---- */
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .masthead h1 { font-size: 38px; }
+  .tagline { font-size: 15px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls { position: static; }
+  .field { flex: 1 1 44%; }
+  .field.grow { flex: 1 1 100%; }
+  .detail h2 { font-size: 24px; }
+  .prices.big .price { font-size: 36px; }
+}
