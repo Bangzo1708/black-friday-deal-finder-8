@@ -105,12 +105,19 @@ async function handIn() {
     app_max_files: CAPS.appMaxFiles,
     app_max_bytes: CAPS.appMaxBytes,
   });
-  await writeFile(join(OUTPUT_DIR, "dossier.json"), dossier);
+  // buildDossier returns bytes (a Uint8Array), not a string: normalise
+  // once so the write, read-back comparison, parse and byte count all
+  // see the same text.
+  const dossierText =
+    typeof dossier === "string"
+      ? dossier
+      : Buffer.from(dossier).toString("utf8");
+  await writeFile(join(OUTPUT_DIR, "dossier.json"), dossierText);
 
   // Prove the handed-in dossier is the one the library wrote: read it
   // back and refuse to report success if what landed on disk differs.
   const written = await readFile(join(OUTPUT_DIR, "dossier.json"), "utf8");
-  if (written !== dossier) {
+  if (written !== dossierText) {
     throw new Error("dossier.json on disk differs from what buildDossier wrote");
   }
   const parsed = JSON.parse(written);
@@ -121,7 +128,7 @@ async function handIn() {
   console.log(
     `Deal Verdict handed in: app/ ${app.files} files, ${app.bytes} bytes; ` +
       `${shots.length} screenshots (${shots.join(", ")}); ` +
-      `dossier.json ${Buffer.byteLength(dossier, "utf8")} bytes.`,
+      `dossier.json ${Buffer.byteLength(dossierText, "utf8")} bytes.`,
   );
 }
 
